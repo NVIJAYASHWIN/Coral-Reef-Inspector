@@ -16,9 +16,12 @@ This project detects coral reef health using image classification.
 4. Run:
    python app.py
 
-## Model File
-Download here:
-👉 (Google Drive link)
+## Model Files
 
-Place inside:
-model/coral_reef_health_classifier.h5
+Due to GitHub size limitations, the trained models are not included.
+
+Download here:
+👉 https://drive.google.com/drive/folders/1ZSGmvdiPnIalMN80A4f0zqbE8_dZQYKp?usp=sharing
+
+After downloading, place them inside:
+model/
