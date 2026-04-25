@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coral Reef Health Analyzer</title>
+    <link rel="stylesheet" href="styles1.css">
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/favicon.jpeg') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Coral Reef Health Analyzer</div>
+            <div class="navbar-menu">
+                <a href="#analyzer" class="nav-link">Analyzer</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>AI-Powered Coral Reef Health Analysis</h1>
+                <p>Upload an image of coral reef to assess its health status using our advanced deep learning model</p>
+                <a href="#analyzer" class="cta-button">Analyze Now</a>
+            </div>
+        </section>
+
+        <!-- Analyzer Section -->
+        <section id="analyzer" class="section analyzer-section">
+            <div class="container">
+                <h2 class="section-title">Coral Reef Health Analyzer</h2>
+                <div class="analyzer-card">
+                    <form action="/" method="post" enctype="multipart/form-data" onsubmit="showLoading()" class="analyzer-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="country">Location</label>
+                            <input type="text" id="country" name="country" placeholder="Country/Region" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="temperature">Water Temperature: <span id="temp-value">25</span>°C</label>
+                            <div class="temperature-slider">
+                                <input type="range" id="temperature" name="temperature" min="18" max="32" value="25" step="0.1" class="slider">
+                                <div class="slider-labels">
+                                    <span>18°C</span>
+                                    <span>32°C</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group file-upload">
+                            <label for="file-upload" class="upload-label">
+                                <span id="file-name">Upload Coral Image</span>
+                                <span class="upload-button">Browse</span>
+                            </label>
+                            <input type="file" id="file-upload" name="file" accept=".jpg, .jpeg, .png" required>
+                        </div>
+                        
+                        <div class="form-buttons">
+                            <button type="submit" class="submit-button">Analyze</button>
+                            <button type="reset" class="reset-button">Reset</button>
+                        </div>
+                    </form>
+                    
+                    <!-- Results Display -->
+                    <div class="results-container">
+                        {% if image_url %}
+                        <div class="image-preview">
+                            <h3>Uploaded Image:</h3>
+                            <img src="{{ image_url }}" alt="Uploaded Coral Image" class="uploaded-image">
+                        </div>
+                        {% endif %}
+
+                        {% if prediction %}
+                        <div class="prediction-results">
+                            <h3>Analysis Results</h3>
+                            <div class="result-card">
+                                <div class="result-label">Health Status:</div>
+                                <div class="result-value {{ prediction|lower }}">{{ prediction }}</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Confidence:</div>
+                                <div class="result-value">{{ confidence | float | round(2) * 100 }}%</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Temperature:</div>
+                                <div class="result-value">{{ temperature }}°C</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <!-- Loading Indicator -->
+                    <div id="loading" style="display: none;">
+                        <div class="loading-content">
+                            <div class="spinner"></div>
+                            <p>Analyzing coral health...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section how-it-works">
+            <div class="container">
+                <h2 class="section-title">How Our Analyzer Works</h2>
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Upload Coral Image</h3>
+                            <p>Provide a clear image of the coral reef you want to analyze</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Set Parameters</h3>
+                            <p>Enter location details and adjust water temperature</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>AI Analysis</h3>
+                            <p>Our deep learning model processes the image and environmental data</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Get Results</h3>
+                            <p>Receive detailed health assessment with confidence metrics</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="technology-section">
+                    <h3>Advanced Technology</h3>
+                    <p>Our system uses convolutional neural networks trained on thousands of coral reef images to accurately assess health status based on visual indicators and environmental factors.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">Coral Reef Health Analyzer</div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacy Policy</a>
+                <a href="#" class="footer-link">Terms of Use</a>
+                <a href="#" class="footer-link">Contact Support</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            &copy; 2025 Coral Reef Health Analyzer. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Chatbot Button -->
+    <button id="chatbot-button" class="chatbot-button" onclick="toggleChatbot()">
+        <i class="chatbot-icon">💬</i>
+        <span class="chatbot-tooltip">Need help?</span>
+    </button>
+
+    <!-- Chatbot Interface -->
+    <div id="chatbot-interface" class="chatbot-hidden">
+        <div class="chatbot-header">
+            <h3>Coral Reef Assistant</h3>
+            <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="chatbot-message bot-message">
+                Hello! I'm your coral reef assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chatbot-input-container">
+            <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Type your question...">
+            <button class="chatbot-send" onclick="sendMessage()">
+                <i>Send</i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top" onclick="scrollToTop()">
+        <i>↑</i>
+    </button>
+</body>
+</html>
